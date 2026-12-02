@@ -50,6 +50,7 @@ include "includes/encabezado.php";
                                 <th>Formato</th>
                                 <th>Precio</th>
                                 <th>Disponibles</th>
+                                <th></th>
                             </tr>
 <?php
 while ($row = mysqli_fetch_array($ediciones)) {
@@ -58,8 +59,14 @@ while ($row = mysqli_fetch_array($ediciones)) {
     echo "<td>$" . number_format($row["precio"], 2) . "</td>";
     if ($row["existencias"] == 0) {
         echo "<td>Agotado</td>";
+        echo "<td></td>";
     } else {
         echo "<td>" . $row["existencias"] . "</td>";
+        echo "<td class='text-end'><form action='carrito_accion.php' method='post'>";
+        echo "<input type='hidden' name='accion' value='agregar' />";
+        echo "<input type='hidden' name='edicion_id' value='" . $row["id"] . "' />";
+        echo "<button class='btn btn-precio btn-sm' type='submit'><i class='bi-cart-plus-fill me-1'></i>Agregar</button>";
+        echo "</form></td>";
     }
     echo "</tr>";
 }

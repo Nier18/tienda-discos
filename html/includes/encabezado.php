@@ -55,7 +55,13 @@ if (isset($_SESSION["usuario_id"])) {
                         <a class="btn btn-tienda" href="carrito.php">
                             <i class="bi-cart-fill me-1"></i>
                             Carrito
-                            <span class="badge ms-1 rounded-pill" style="background-color: #f2c230; color: #2b211b;">0</span>
+                            <span class="badge ms-1 rounded-pill" style="background-color: #f2c230; color: #2b211b;"><?php
+$enCarrito = 0;
+if (isset($_SESSION["carrito"])) {
+    $enCarrito = array_sum($_SESSION["carrito"]);
+}
+echo $enCarrito;
+?></span>
                         </a>
                     </div>
                 </div>
