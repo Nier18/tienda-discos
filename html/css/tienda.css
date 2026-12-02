@@ -320,3 +320,14 @@ a {
     font-size: 22px;
     font-weight: 700;
 }
+
+.lista-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.texto-suave {
+    color: #b9ab97;
+    font-size: 20px;
+}
