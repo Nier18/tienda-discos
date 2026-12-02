@@ -298,3 +298,25 @@ a {
         transition: none;
     }
 }
+
+.mini-portada {
+    width: 56px;
+    box-shadow: 3px 3px 0px #1a1410;
+}
+
+.artista-carrito {
+    color: #8c7d6a;
+}
+
+.cantidad {
+    width: 70px;
+    background-color: #2b211b;
+    border: 1px solid #6b4a33;
+    color: #efe6d8;
+}
+
+.total-carrito {
+    color: #f2c230;
+    font-size: 22px;
+    font-weight: 700;
+}
