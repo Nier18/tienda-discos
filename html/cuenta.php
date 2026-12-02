@@ -64,6 +64,7 @@ if ($usuario) {
                 <p><strong>Correo:</strong> <?php echo htmlspecialchars($usuario["correo"]); ?></p>
                 <p><strong>Dirección:</strong> <?php echo $usuario["direccion"] == "" ? "Sin dirección" : htmlspecialchars($usuario["direccion"]); ?></p>
                 <p><strong>Cliente desde:</strong> <?php echo date("d/m/Y", strtotime($usuario["fecha_registro"])); ?></p>
+                <a class="btn btn-tienda mt-2" href="pedidos.php">Mis pedidos</a>
                 <a class="btn btn-tienda mt-2" href="salir.php">Cerrar sesión</a>
 <?php
 } else {

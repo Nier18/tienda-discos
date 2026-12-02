@@ -39,6 +39,7 @@ if (isset($_SESSION["usuario_id"])) {
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li><a class="dropdown-item" href="cuenta.php">Mi cuenta</a></li>
+                                <li><a class="dropdown-item" href="pedidos.php">Mis pedidos</a></li>
                                 <li><a class="dropdown-item" href="salir.php">Cerrar sesión</a></li>
                             </ul>
                         </div>
