@@ -29,8 +29,8 @@ mysqli_close($con);
             <div class="container px-4 px-lg-5">
                 <div class="row align-items-end">
                     <div class="col-lg-7 pb-5">
-                        <h1>Discos para escuchar de principio a fin</h1>
-                        <p>Vinilos, CDs y casetes, nuevos y usados.</p>
+                        <h1>Vinilos, CDs y casetes</h1>
+                        <p>Rock, hip hop, electrónica y más, en el formato que prefieras.</p>
                         <a class="btn btn-precio btn-lg mt-3 me-2" href="catalogo.php">Ver catálogo</a>
                         <a class="btn btn-tienda btn-lg mt-3" href="generos.php">Buscar por género</a>
                     </div>
