@@ -8,7 +8,7 @@ if (isset($_SESSION["aviso_carrito"])) {
     unset($_SESSION["aviso_carrito"]);
 }
 
-$resultado = null;
+$filas = array();
 if (isset($_SESSION["carrito"]) && count($_SESSION["carrito"]) > 0) {
     $ids = implode(",", array_map("intval", array_keys($_SESSION["carrito"])));
     $sql = "SELECT e.id, e.formato, e.precio, e.existencias, a.titulo, a.portada, ar.nombre AS artista
@@ -18,6 +18,12 @@ if (isset($_SESSION["carrito"]) && count($_SESSION["carrito"]) > 0) {
         WHERE e.id IN ($ids)
         ORDER BY ar.nombre, a.titulo;";
     $resultado = mysqli_query($con, $sql);
+    $carrito = array();
+    while ($row = mysqli_fetch_array($resultado)) {
+        $filas[] = $row;
+        $carrito[$row["id"]] = $_SESSION["carrito"][$row["id"]];
+    }
+    $_SESSION["carrito"] = $carrito;
 }
 mysqli_close($con);
 
@@ -32,7 +38,7 @@ if ($aviso != "") {
     echo "<p class='aviso'>" . $aviso . "</p>";
 }
 
-if ($resultado == null) {
+if (count($filas) == 0) {
 ?>
             <div class="vacio">
                 <p>Tu carrito está vacío. Agrega discos desde el catálogo.</p>
@@ -53,7 +59,7 @@ if ($resultado == null) {
                 </tr>
 <?php
     $total = 0;
-    while ($row = mysqli_fetch_array($resultado)) {
+    foreach ($filas as $row) {
         $cantidad = $_SESSION["carrito"][$row["id"]];
         $subtotal = $cantidad * $row["precio"];
         $total = $total + $subtotal;
