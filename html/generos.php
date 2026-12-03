@@ -44,22 +44,61 @@ include "includes/encabezado.php";
 ?>
         <section class="py-5">
             <div class="container px-4 px-lg-5">
-                <div class="lista-filtros mb-5">
 <?php
-while ($row = mysqli_fetch_array($lista)) {
-    $clase = "btn btn-tienda btn-sm";
-    if ($row["id"] == $id) {
-        $clase = "btn btn-precio btn-sm";
+if ($genero) {
+?>
+                <div class="lista-filtros mb-5">
+                    <a class="filtro" href="generos.php">Todos los géneros</a>
+<?php
+    while ($row = mysqli_fetch_array($lista)) {
+        $clase = "filtro";
+        if ($row["id"] == $id) {
+            $clase = "filtro activo";
+        }
+        echo "<a class='$clase' href='generos.php?id=" . $row["id"] . "'>" . htmlspecialchars($row["nombre"]) . "</a>";
     }
-    echo "<a class='$clase' href='generos.php?id=" . $row["id"] . "'>" . htmlspecialchars($row["nombre"]) . " (" . $row["total"] . ")</a>";
-}
 ?>
                 </div>
 <?php
-if ($genero) {
     include "includes/rejilla_discos.php";
 } else {
-    echo "<p class='texto-suave'>Elige un género para ver sus discos.</p>";
+?>
+                <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4">
+<?php
+    while ($row = mysqli_fetch_array($lista)) {
+        $g = $row["id"];
+        $portadas = mysqli_query($con, "SELECT portada FROM albumes
+            WHERE genero_principal_id = $g
+                OR id IN (SELECT album_id FROM generos_secundarios WHERE genero_id = $g)
+            ORDER BY anio DESC
+            LIMIT 4;");
+        $clase = "mosaico";
+        if ($row["total"] < 4) {
+            $clase = "mosaico uno";
+        }
+?>
+                    <div class="col mb-5">
+                        <a class="genero-tarjeta" href="generos.php?id=<?php echo $g; ?>">
+                            <div class="<?php echo $clase; ?>">
+<?php
+        $i = 0;
+        while ($p = mysqli_fetch_array($portadas)) {
+            if ($clase == "mosaico" || $i == 0) {
+                echo "<img src='img/discos/" . $p["portada"] . "' alt='' />";
+            }
+            $i++;
+        }
+?>
+                            </div>
+                            <h3><?php echo htmlspecialchars($row["nombre"]); ?></h3>
+                            <p><?php echo $row["total"]; ?> discos</p>
+                        </a>
+                    </div>
+<?php
+    }
+?>
+                </div>
+<?php
 }
 mysqli_close($con);
 ?>

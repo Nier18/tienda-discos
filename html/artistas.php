@@ -46,9 +46,9 @@ include "includes/encabezado.php";
                 <div class="lista-filtros mb-5">
 <?php
 while ($row = mysqli_fetch_array($lista)) {
-    $clase = "btn btn-tienda btn-sm";
+    $clase = "filtro";
     if ($row["id"] == $id) {
-        $clase = "btn btn-precio btn-sm";
+        $clase = "filtro activo";
     }
     echo "<a class='$clase' href='artistas.php?id=" . $row["id"] . "'>" . htmlspecialchars($row["nombre"]) . " (" . $row["total"] . ")</a>";
 }

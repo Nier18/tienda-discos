@@ -331,3 +331,67 @@ a {
     color: #b9ab97;
     font-size: 20px;
 }
+
+.filtro {
+    background-color: #3a2c22;
+    color: #b9ab97;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.filtro:hover {
+    background-color: #4a372a;
+    color: #efe6d8;
+}
+
+.filtro.activo {
+    background-color: #f2c230;
+    color: #2b211b;
+}
+
+.genero-tarjeta {
+    display: block;
+    color: #efe6d8;
+    text-decoration: none;
+}
+
+.mosaico {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    box-shadow: 6px 6px 0px #1a1410;
+    transition: transform 0.2s;
+}
+
+.mosaico.uno {
+    grid-template-columns: 1fr;
+}
+
+.mosaico img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.genero-tarjeta:hover {
+    color: #f2c230;
+}
+
+.genero-tarjeta:hover .mosaico {
+    transform: translateY(-6px);
+}
+
+.genero-tarjeta h3 {
+    font-size: 26px;
+    margin-top: 16px;
+    margin-bottom: 0px;
+}
+
+.genero-tarjeta p {
+    color: #8c7d6a;
+}
