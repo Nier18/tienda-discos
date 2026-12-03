@@ -20,6 +20,9 @@ $discos = array();
 while ($row = mysqli_fetch_array($resultado)) {
     $discos[] = $row;
 }
+
+$resultado = mysqli_query($con, "SELECT id, titulo, portada FROM albumes ORDER BY RAND() LIMIT 1;");
+$destacado = mysqli_fetch_array($resultado);
 mysqli_close($con);
 ?>
         <section class="portada-inicio">
@@ -32,10 +35,10 @@ mysqli_close($con);
                         <a class="btn btn-tienda btn-lg mt-3" href="generos.php">Buscar por género</a>
                     </div>
                     <div class="col-lg-5">
-                        <div class="escaparate funda mb-0">
+                        <a class="escaparate funda d-block mb-0" href="disco.php?id=<?php echo $destacado["id"]; ?>">
                             <img class="vinilo" src="img/vinilo.png" alt="" />
-                            <img class="portada" src="img/discos/<?php echo $discos[0]["portada"]; ?>" alt="Portada de <?php echo htmlspecialchars($discos[0]["titulo"]); ?>" />
-                        </div>
+                            <img class="portada" src="img/discos/<?php echo $destacado["portada"]; ?>" alt="Portada de <?php echo htmlspecialchars($destacado["titulo"]); ?>" />
+                        </a>
                     </div>
                 </div>
             </div>
