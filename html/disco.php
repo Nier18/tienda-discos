@@ -72,6 +72,9 @@ while ($row = mysqli_fetch_array($ediciones)) {
 }
 ?>
                         </table>
+<?php
+if (mysqli_num_rows($canciones) > 0) {
+?>
                         <h2 class="titulo-seccion">Canciones</h2>
                         <table class="table tabla-tienda">
 <?php
@@ -87,9 +90,12 @@ while ($row = mysqli_fetch_array($canciones)) {
     echo "<td class='text-end'>" . $duracion . "</td>";
     echo "</tr>";
 }
-mysqli_close($con);
 ?>
                         </table>
+<?php
+}
+mysqli_close($con);
+?>
                         <a class="btn btn-tienda mt-3" href="catalogo.php">Volver al catálogo</a>
                     </div>
                 </div>

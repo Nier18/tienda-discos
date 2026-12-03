@@ -13,7 +13,7 @@ $sql = "SELECT a.id, a.titulo, a.portada, ar.nombre AS artista,
     JOIN artistas ar ON ar.id = a.artista_id
     JOIN ediciones e ON e.album_id = a.id
     GROUP BY a.id
-    ORDER BY a.id
+    ORDER BY a.id DESC
     LIMIT 8;";
 $resultado = mysqli_query($con, $sql);
 $discos = array();
