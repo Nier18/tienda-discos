@@ -8,7 +8,7 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Karla:wght@400;700&display=swap" rel="stylesheet" />
         <link href="css/styles.css" rel="stylesheet" />
-        <link href="css/tienda.css?v=3" rel="stylesheet" />
+        <link href="css/tienda.css?v=8" rel="stylesheet" />
     </head>
     <body class="d-flex flex-column min-vh-100">
         <nav class="navbar navbar-expand-lg navbar-dark barra">
@@ -45,6 +45,7 @@ if (isset($_SESSION["usuario_id"])) {
 ?>
                                 <li><hr class="dropdown-divider" /></li>
                                 <li><a class="dropdown-item" href="admin.php">Administración</a></li>
+                                <li><a class="dropdown-item" href="admin_pedidos.php">Historial de pedidos</a></li>
 <?php
     }
 ?>

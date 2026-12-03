@@ -49,12 +49,14 @@ if ($aviso != "") {
     echo "<p class='aviso'>" . $aviso . "</p>";
 }
 ?>
-            <a class="btn btn-precio mb-4" href="admin_disco.php"><i class="bi-plus-lg me-1"></i>Agregar disco</a>
+            <a class="btn btn-precio mb-4 me-2" href="admin_disco.php"><i class="bi-plus-lg me-1"></i>Agregar disco</a>
+            <a class="btn btn-tienda mb-4" href="admin_pedidos.php"><i class="bi-receipt me-1"></i>Historial de pedidos</a>
+            <div class="table-responsive">
             <table class="table tabla-tienda align-middle">
                 <tr>
-                    <th></th>
+                    <th class="d-none d-md-table-cell"></th>
                     <th>Disco</th>
-                    <th>Año</th>
+                    <th class="d-none d-md-table-cell">Año</th>
                     <th>Inventario</th>
                     <th></th>
                 </tr>
@@ -63,9 +65,9 @@ while ($row = mysqli_fetch_array($discos)) {
     $ediciones = mysqli_query($con, "SELECT formato, precio, existencias FROM ediciones WHERE album_id = " . $row["id"] . " ORDER BY formato;");
 ?>
                 <tr>
-                    <td><img class="mini-portada" src="img/discos/<?php echo $row["portada"]; ?>" alt="" /></td>
+                    <td class="d-none d-md-table-cell"><img class="mini-portada" src="img/discos/<?php echo $row["portada"]; ?>" alt="" /></td>
                     <td><?php echo htmlspecialchars($row["titulo"]); ?><br /><small class="artista-carrito"><?php echo htmlspecialchars($row["artista"]); ?></small></td>
-                    <td><?php echo $row["anio"]; ?></td>
+                    <td class="d-none d-md-table-cell"><?php echo $row["anio"]; ?></td>
                     <td>
 <?php
     if (mysqli_num_rows($ediciones) == 0) {
@@ -81,7 +83,7 @@ while ($row = mysqli_fetch_array($discos)) {
 ?>
                     </td>
                     <td class="text-end text-nowrap">
-                        <a class="btn btn-tienda btn-sm" href="admin_disco.php?id=<?php echo $row["id"]; ?>">Editar</a>
+                        <a class="btn btn-tienda btn-sm" href="admin_disco.php?id=<?php echo $row["id"]; ?>" title="Editar"><i class="bi-pencil-fill"></i></a>
                         <form class="d-inline" action="admin.php" method="post" onsubmit="return confirm('¿Eliminar este disco del catálogo?');">
                             <input type="hidden" name="eliminar" value="<?php echo $row["id"]; ?>" />
                             <button class="btn btn-tienda btn-sm" type="submit" title="Eliminar"><i class="bi-trash-fill"></i></button>
@@ -93,5 +95,6 @@ while ($row = mysqli_fetch_array($discos)) {
 mysqli_close($con);
 ?>
             </table>
+            </div>
         </section>
 <?php include "includes/pie.php"; ?>
