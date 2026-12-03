@@ -20,7 +20,6 @@
                         <li class="nav-item"><a class="nav-link <?php if ($pagina == "inicio") echo "active"; ?>" href="index.php">Inicio</a></li>
                         <li class="nav-item"><a class="nav-link <?php if ($pagina == "catalogo") echo "active"; ?>" href="catalogo.php">Catálogo</a></li>
                         <li class="nav-item"><a class="nav-link <?php if ($pagina == "generos") echo "active"; ?>" href="generos.php">Géneros</a></li>
-                        <li class="nav-item"><a class="nav-link <?php if ($pagina == "acerca") echo "active"; ?>" href="acerca.php">Acerca de</a></li>
                     </ul>
                     <div class="d-flex">
 <?php
