@@ -18,14 +18,8 @@
                 <div class="collapse navbar-collapse" id="menu">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
                         <li class="nav-item"><a class="nav-link <?php if ($pagina == "inicio") echo "active"; ?>" href="index.php">Inicio</a></li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle <?php if ($pagina == "catalogo" || $pagina == "generos" || $pagina == "artistas") echo "active"; ?>" id="menuCatalogo" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Catálogo</a>
-                            <ul class="dropdown-menu" aria-labelledby="menuCatalogo">
-                                <li><a class="dropdown-item" href="catalogo.php">Todos los discos</a></li>
-                                <li><a class="dropdown-item" href="generos.php">Géneros</a></li>
-                                <li><a class="dropdown-item" href="artistas.php">Artistas</a></li>
-                            </ul>
-                        </li>
+                        <li class="nav-item"><a class="nav-link <?php if ($pagina == "catalogo") echo "active"; ?>" href="catalogo.php">Catálogo</a></li>
+                        <li class="nav-item"><a class="nav-link <?php if ($pagina == "generos") echo "active"; ?>" href="generos.php">Géneros</a></li>
                         <li class="nav-item"><a class="nav-link <?php if ($pagina == "acerca") echo "active"; ?>" href="acerca.php">Acerca de</a></li>
                     </ul>
                     <div class="d-flex">
