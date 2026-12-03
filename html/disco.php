@@ -39,7 +39,7 @@ include "includes/encabezado.php";
                 <div class="row gx-5">
                     <div class="col-md-5 mb-5">
                         <img class="portada-disco" src="img/discos/<?php echo $disco["portada"]; ?>" alt="Portada de <?php echo htmlspecialchars($disco["titulo"]); ?>" />
-                        <p class="mt-4 mb-1"><strong>Artista:</strong> <?php echo htmlspecialchars($disco["artista"]); ?> (<?php echo $disco["pais"]; ?>)</p>
+                        <p class="mt-4 mb-1"><strong>Artista:</strong> <?php echo htmlspecialchars($disco["artista"]); ?><?php if ($disco["pais"] != "") echo " (" . $disco["pais"] . ")"; ?></p>
                         <p class="mb-1"><strong>Año:</strong> <?php echo $disco["anio"]; ?></p>
                         <p><strong>Género:</strong> <?php echo implode(", ", $generos); ?></p>
                     </div>
