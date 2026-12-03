@@ -45,7 +45,8 @@ include "includes/encabezado.php";
                     </div>
                     <div class="col-md-7">
                         <h2 class="titulo-seccion">Ediciones</h2>
-                        <table class="table tabla-tienda mb-5">
+                        <div class="table-responsive mb-5">
+                        <table class="table tabla-tienda">
                             <tr>
                                 <th>Formato</th>
                                 <th>Precio</th>
@@ -72,10 +73,12 @@ while ($row = mysqli_fetch_array($ediciones)) {
 }
 ?>
                         </table>
+                        </div>
 <?php
 if (mysqli_num_rows($canciones) > 0) {
 ?>
                         <h2 class="titulo-seccion">Canciones</h2>
+                        <div class="table-responsive">
                         <table class="table tabla-tienda">
 <?php
 while ($row = mysqli_fetch_array($canciones)) {
@@ -92,6 +95,7 @@ while ($row = mysqli_fetch_array($canciones)) {
 }
 ?>
                         </table>
+                        </div>
 <?php
 }
 mysqli_close($con);

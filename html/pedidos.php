@@ -47,10 +47,11 @@ while ($pedido = mysqli_fetch_array($pedidos)) {
         WHERE d.pedido_id = " . $pedido["id"] . ";");
 ?>
             <h2 class="titulo-seccion">Pedido #<?php echo $pedido["id"]; ?> · <?php echo date("d/m/Y H:i", strtotime($pedido["fecha"])); ?> · <?php echo $pedido["estado"]; ?></h2>
-            <table class="table tabla-tienda mb-5">
+            <div class="table-responsive mb-5">
+            <table class="table tabla-tienda">
                 <tr>
                     <th>Disco</th>
-                    <th>Formato</th>
+                    <th class="d-none d-md-table-cell">Formato</th>
                     <th>Cantidad</th>
                     <th>Precio</th>
                     <th class="text-end">Subtotal</th>
@@ -58,8 +59,8 @@ while ($pedido = mysqli_fetch_array($pedidos)) {
 <?php
     while ($row = mysqli_fetch_array($detalle)) {
         echo "<tr>";
-        echo "<td>" . htmlspecialchars($row["titulo"]) . " <small class='artista-carrito'>" . htmlspecialchars($row["artista"]) . "</small></td>";
-        echo "<td>" . $row["formato"] . "</td>";
+        echo "<td>" . htmlspecialchars($row["titulo"]) . " <small class='artista-carrito'>" . htmlspecialchars($row["artista"]) . "<span class='d-md-none'> · " . $row["formato"] . "</span></small></td>";
+        echo "<td class='d-none d-md-table-cell'>" . $row["formato"] . "</td>";
         echo "<td>" . $row["cantidad"] . "</td>";
         echo "<td>$" . number_format($row["precio_unitario"], 2) . "</td>";
         echo "<td class='text-end'>$" . number_format($row["cantidad"] * $row["precio_unitario"], 2) . "</td>";
@@ -67,10 +68,12 @@ while ($pedido = mysqli_fetch_array($pedidos)) {
     }
 ?>
                 <tr>
-                    <td colspan="4" class="text-end"><strong>Total</strong></td>
+                    <td colspan="2" class="d-none d-md-table-cell"></td>
+                    <td colspan="2" class="text-end"><strong>Total</strong></td>
                     <td class="text-end total-carrito">$<?php echo number_format($pedido["total"], 2); ?></td>
                 </tr>
             </table>
+            </div>
 <?php
 }
 mysqli_close($con);

@@ -221,6 +221,7 @@ if ($portada != "") {
                         <input class="form-control" type="file" id="portada" name="portada" accept=".jpg,.jpeg,.png,.webp" <?php if ($id == 0) echo "required"; ?> />
                     </div>
                     <h2 class="titulo-seccion">Inventario</h2>
+                    <div class="table-responsive">
                     <table class="table tabla-tienda align-middle">
                         <tr>
                             <th>A la venta</th>
@@ -241,6 +242,7 @@ foreach ($formatos as $f) {
 }
 ?>
                     </table>
+                    </div>
                     <button class="btn btn-precio" type="submit">Guardar</button>
                     <a class="btn btn-tienda ms-2" href="admin.php">Cancelar</a>
                 </form>

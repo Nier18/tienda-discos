@@ -309,7 +309,7 @@ a {
 }
 
 .cantidad {
-    width: 70px;
+    width: 56px;
     background-color: #2b211b;
     border: 1px solid #6b4a33;
     color: #efe6d8;
@@ -424,4 +424,33 @@ a {
 .form-check-input:checked {
     background-color: #f2c230;
     border-color: #f2c230;
+}
+
+.selector-estado {
+    width: auto;
+    background-color: #2b211b;
+    border: 1px solid #6b4a33;
+    color: #efe6d8;
+}
+
+@media (max-width: 575px) {
+    .encabezado h1 {
+        font-size: 48px;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 575px) {
+    .tabla-tienda th,
+    .tabla-tienda td {
+        padding-left: 4px;
+        padding-right: 4px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 575px) {
+    .caja-form {
+        padding: 18px;
+    }
 }

@@ -47,12 +47,13 @@ if (count($filas) == 0) {
 <?php
 } else {
 ?>
+            <div class="table-responsive">
             <table class="table tabla-tienda align-middle">
                 <tr>
-                    <th></th>
+                    <th class="d-none d-md-table-cell"></th>
                     <th>Disco</th>
-                    <th>Formato</th>
-                    <th>Precio</th>
+                    <th class="d-none d-md-table-cell">Formato</th>
+                    <th class="d-none d-md-table-cell">Precio</th>
                     <th>Cantidad</th>
                     <th class="text-end">Subtotal</th>
                     <th></th>
@@ -65,16 +66,16 @@ if (count($filas) == 0) {
         $total = $total + $subtotal;
 ?>
                 <tr>
-                    <td><img class="mini-portada" src="img/discos/<?php echo $row["portada"]; ?>" alt="" /></td>
-                    <td><?php echo htmlspecialchars($row["titulo"]); ?><br /><small class="artista-carrito"><?php echo htmlspecialchars($row["artista"]); ?></small></td>
-                    <td><?php echo $row["formato"]; ?></td>
-                    <td>$<?php echo number_format($row["precio"], 2); ?></td>
+                    <td class="d-none d-md-table-cell"><img class="mini-portada" src="img/discos/<?php echo $row["portada"]; ?>" alt="" /></td>
+                    <td><?php echo htmlspecialchars($row["titulo"]); ?><br /><small class="artista-carrito"><?php echo htmlspecialchars($row["artista"]); ?><span class="d-md-none"> · <?php echo $row["formato"]; ?></span></small></td>
+                    <td class="d-none d-md-table-cell"><?php echo $row["formato"]; ?></td>
+                    <td class="d-none d-md-table-cell">$<?php echo number_format($row["precio"], 2); ?></td>
                     <td>
-                        <form class="d-flex" action="carrito_accion.php" method="post">
+                        <form class="d-flex flex-wrap gap-2" action="carrito_accion.php" method="post">
                             <input type="hidden" name="accion" value="cambiar" />
                             <input type="hidden" name="edicion_id" value="<?php echo $row["id"]; ?>" />
                             <input class="form-control form-control-sm cantidad" type="number" name="cantidad" value="<?php echo $cantidad; ?>" min="0" max="<?php echo $row["existencias"]; ?>" />
-                            <button class="btn btn-tienda btn-sm ms-2" type="submit">Actualizar</button>
+                            <button class="btn btn-tienda btn-sm" type="submit" title="Actualizar"><i class="bi-arrow-repeat"></i><span class="d-none d-md-inline"> Actualizar</span></button>
                         </form>
                     </td>
                     <td class="text-end">$<?php echo number_format($subtotal, 2); ?></td>
@@ -90,11 +91,13 @@ if (count($filas) == 0) {
     }
 ?>
                 <tr>
-                    <td colspan="5" class="text-end"><strong>Total</strong></td>
+                    <td colspan="3" class="d-none d-md-table-cell"></td>
+                    <td colspan="2" class="text-end"><strong>Total</strong></td>
                     <td class="text-end total-carrito">$<?php echo number_format($total, 2); ?></td>
                     <td></td>
                 </tr>
             </table>
+            </div>
             <div class="d-flex flex-wrap gap-2">
                 <a class="btn btn-tienda" href="catalogo.php">Seguir comprando</a>
                 <form action="carrito_accion.php" method="post">
