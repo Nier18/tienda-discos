@@ -395,3 +395,33 @@ a {
 .genero-tarjeta p {
     color: #8c7d6a;
 }
+
+.agotado {
+    color: #d9634f;
+}
+
+.caja-form select.form-select {
+    background-color: #2b211b;
+    border: 1px solid #6b4a33;
+    color: #efe6d8;
+}
+
+.caja-form.ancha {
+    max-width: 760px;
+}
+
+.tabla-tienda .form-control {
+    background-color: #2b211b;
+    border: 1px solid #6b4a33;
+    color: #efe6d8;
+}
+
+.form-check-input {
+    background-color: #2b211b;
+    border-color: #6b4a33;
+}
+
+.form-check-input:checked {
+    background-color: #f2c230;
+    border-color: #f2c230;
+}
