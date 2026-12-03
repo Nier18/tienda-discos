@@ -66,7 +66,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
-    $hayArchivo = isset($_FILES["portada"]) && $_FILES["portada"]["error"] == 0;
+    $errorArchivo = 4;
+    if (isset($_FILES["portada"])) {
+        $errorArchivo = $_FILES["portada"]["error"];
+    }
+    $hayArchivo = $errorArchivo == 0;
     $extension = "";
     if ($hayArchivo) {
         $extension = strtolower(pathinfo($_FILES["portada"]["name"], PATHINFO_EXTENSION));
@@ -83,6 +87,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $error = "Elige un género.";
     } elseif (!$alguna) {
         $error = "Pon a la venta al menos un formato.";
+    } elseif ($errorArchivo == 1 || $errorArchivo == 2) {
+        $error = "La portada pesa más de 10 MB. Usa una imagen más ligera.";
+    } elseif ($errorArchivo != 0 && $errorArchivo != 4) {
+        $error = "No se pudo subir la portada. Intenta de nuevo.";
     } elseif ($id == 0 && !$hayArchivo) {
         $error = "Sube la portada del disco.";
     } elseif ($hayArchivo && !in_array($extension, array("jpg", "png", "webp"))) {
@@ -212,7 +220,7 @@ mysqli_close($con);
                         </div>
                     </div>
                     <div class="mb-4">
-                        <label class="form-label" for="portada">Portada<?php if ($id > 0) echo " (déjala vacía para conservar la actual)"; ?></label>
+                        <label class="form-label" for="portada">Portada (JPG, PNG o WEBP, máximo 10 MB)<?php if ($id > 0) echo ". Déjala vacía para conservar la actual."; ?></label>
 <?php
 if ($portada != "") {
     echo "<div class='mb-2'><img class='mini-portada' src='img/discos/" . $portada . "' alt='' /></div>";
