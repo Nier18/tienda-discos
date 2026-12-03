@@ -7,6 +7,7 @@ CREATE TABLE usuarios (
     correo VARCHAR(100) NOT NULL UNIQUE,
     contrasena VARCHAR(255) NOT NULL,
     direccion VARCHAR(200),
+    es_admin BOOLEAN NOT NULL DEFAULT FALSE,
     fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -1202,6 +1203,9 @@ INSERT INTO canciones (album_id, numero, titulo, duracion) VALUES
 INSERT INTO usuarios (nombre, correo, contrasena, direccion) VALUES
 ('Ana López', 'ana@correo.com', '$2y$10$V2JQTaGdtFKnt6Xd7fMSr.6JcQC5daY8G8xQxgRfOIQHkaTVpqMaW', 'Av. Universidad 100, CDMX'),
 ('Luis Pérez', 'luis@correo.com', '$2y$10$CNW9H5uUfYBvPjCMpnuXTOmMWTqxV3dXNuedCg3zeghPbW41.MyGu', 'Calle Reforma 25, Edomex');
+
+INSERT INTO usuarios (nombre, correo, contrasena, es_admin) VALUES
+('Administrador', 'admin@correo.com', '$2y$10$AIoyTsyAN8Yl9avvGGQf4uXBE/zIrs1/eHZddAMsnrkmKNMqKz/Zm', TRUE);
 
 INSERT INTO pedidos (usuario_id, total, estado) VALUES
 (1, 1998.00, 'Entregado'),

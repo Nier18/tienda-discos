@@ -28,6 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION["usuario_id"] = $row["id"];
         $_SESSION["nombre"] = $row["nombre"];
         $_SESSION["correo"] = $row["correo"];
+        $_SESSION["es_admin"] = $row["es_admin"];
         mysqli_close($con);
         header("Location: index.php");
         exit();
