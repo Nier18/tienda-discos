@@ -39,7 +39,6 @@ if (isset($_SESSION["usuario_id"])) {
 ?>
                                 <li><hr class="dropdown-divider" /></li>
                                 <li><a class="dropdown-item" href="admin.php">Administración</a></li>
-                                <li><a class="dropdown-item" href="admin_pedidos.php">Historial de pedidos</a></li>
 <?php
     }
 ?>
